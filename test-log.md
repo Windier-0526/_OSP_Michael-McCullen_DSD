@@ -1,14 +1,15 @@
-# Your Build Week 01 test and improvement
+# Week 01 UI spike test log
 
-| TEST | Expected | Actual | Fix | Retest
-|Keyboard | Visible focus and logical order | Skip link appears on first tab; focus ring (#f4b942) is clearly visible on input and button in top-to-bottom order | noe required | PASS
-| 375px width | No horizontal scrolling | No horizontal overflow; .panel padding reduces to 1rem and buttom expands to 100% width for easy thumb tapping. | Constrained text input max-width so it fits comfortably inside the panel on narrow screens | PASS
-| State / Message | Clear and not colour-only | Error and success states use both left border accents and explicit text headings ("Error; Postcode not recognised") | Added reole="alert" and a bold "Error:" prefix so screen readers and colour-blind users immediately identify issues
+| Test | Expected result | Actual result | Fix | Retest result |
+|---|---|---|---|---|
+| Keyboard Tab / Shift+Tab | Visible focus in sensible order | Focus moves from skip-link -> nav -> back link -> inputs -> buttons with a hign-contrast fold outline (--focus) | none required (:focus-visible works cleanly) | PASS |
+| 375px browser width | One column; no horizontal scrolling | header links and form buttons stack vertically into one column; inputs stay within viewports | none required (@media(max-width:600px) handles reflow) | PASS |
+| 200% zoom | Readable and operable; no overlap | text scales proportionally; .page-shell adjusts width smoothly without overlapping boxes | added line-height:1.3 to h1 so wrapped headings do not touch | PASS |
+| Labels | Purpose stays clear after typing | visible <label> elements remain above each field rather than disapearing like place holders | none required | PASS |
+| Error/status | Specific text; not colour-only | error summary uses bold text a thick border and an anchor link pointing directly to #plan-name | added aria-invalid="true" to the input field for assistive tech | PASS |
 
-
-## Monday explanation
-- Problem: Residents miss bin collections because local council schedules are hard to check quickly on mobile devices
-- Decision: built a single-screen postcode lookup with 0 account creation and high-contrast focus states so users get an answer in seconds
-- Failure state: Include an explicit error panel with and "Error:" text prefix and example format rather than relying on red borders alone
-- Test: Tested keyboard-only navigation (Tab order and :focus-visible outlines) and mobile viewport wrapping at 375px width
-- Next improvement: Add interactive SQL validation and an "Add to calendar" reminder button on the success state
+## One improvement
+- Problem found: At 200% zoom on narrow screens long <h1> headings can wrap tightly, and users only rely on the top error box to know which field failed
+- Change made: added aria-invalid="true" to the invalid <input> and ensured .error-summary links directly to ~plan-name
+- Why it improved quality: screen readers users immediately hear that the field is invalid when tabbing into it and keyboard users can jump straight from the error message to the brocken field
+- Evidence filename: screenshot-week01-error-state.png

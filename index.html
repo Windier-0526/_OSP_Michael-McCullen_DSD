@@ -3,53 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BinDay - Check your next collection</title>
+  <title>Create a workout plan - ToKa FitHub</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header>
-    <strong>BinDay</strong>
+  <header class="site-header">
+    <span class="brand">ToKa FitHub</span>
+    <nav aria-label="Primary">
+      <a href="#explore">Explore</a>
+      <a href="#plans">My plans</a>
+      <a href="#account">Account</a>
+    </nav>
   </header>
 
-  <main id="main-content">
-    <h1>Check your next bin collection</h1>
-    <p>Enter your postcode to see which bin goes out next and when it will be collected.</p>
+  <main id="main-content" class="page-shell">
+    <p class="learning-note">
+      <strong>Week 01 UI spike:</strong> this page does not save data.
+    </p>
 
-    <!-- Normal / Input State -->
-    <section class="panel" aria-labelledby="lookup-heading">
-      <h2 id="lookup-heading">Find your schedule</h2>
-      <form action="#success-state">
-        <label for="postcode"><strong>Postcode</strong></label><br>
-        <input id="postcode" name="postcode" type="text" placeholder="e.g. SY21 7AA" autocomplete="postal-code" style="padding: 0.75rem; margin: 0.5rem 0 1rem; width: 100%; max-width: 16rem; font: inherit; border: 1px solid #1f2933; border-radius: 0.3rem;"><br>
-        <button type="submit">Check bin day</button>
+    <p><a href="#plans">&larr; Back to My plans</a></p>
+
+    <h1>Create a workout plan</h1>
+    <p>Set up a personalised training routine by choosing a name, goal, and weekly schedule.</p>
+
+    <section class="panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Plan details</h2>
+
+      <!-- Example Error State (Demonstrates required error quality) -->
+      <div class="error-summary" role="alert" aria-labelledby="error-heading">
+        <h3 id="error-heading">There is a problem</h3>
+        <ul>
+          <li><a href="#plan-name">Enter a plan name, such as "5K Couch to Finish"</a></li>
+        </ul>
+      </div>
+
+      <form action="#" method="post" novalidate>
+        <div class="field">
+          <label for="plan-name">Plan name</label>
+          <p id="plan-name-hint" class="hint">Use a name you will recognise later.</p>
+          <input 
+            type="text" 
+            id="plan-name" 
+            name="plan_name" 
+            aria-describedby="plan-name-hint" 
+            aria-invalid="true"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="primary-goal">Primary fitness goal</label>
+          <select id="primary-goal" name="primary_goal">
+            <option value="">Select a goal</option>
+            <option value="strength">Build strength</option>
+            <option value="cardio">Improve endurance</option>
+            <option value="flexibility">Increase mobility</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sessions-per-week">Sessions per week</label>
+          <p id="sessions-hint" class="hint">Choose between 1 and 7 days.</p>
+          <input 
+            type="number" 
+            id="sessions-per-week" 
+            name="sessions_per_week" 
+            min="1" 
+            max="7" 
+            value="3"
+            aria-describedby="sessions-hint">
+        </div>
+
+        <div class="actions">
+          <button type="submit">Save plan</button>
+          <a href="#plans">Cancel</a>
+        </div>
       </form>
-    </section>
-
-    <br>
-
-    <!-- Empty State -->
-    <section class="panel" aria-labelledby="empty-heading">
-      <h2 id="empty-heading">No postcode entered yet</h2>
-      <p>Your upcoming collection schedule will appear here once you search for a postcode above.</p>
-    </section>
-
-    <br>
-
-    <!-- Error State -->
-    <section class="panel" role="alert" aria-labelledby="error-heading" style="border-left: 6px solid #b00020;">
-      <h2 id="error-heading">Error: Postcode not recognised</h2>
-      <p>We could not find a schedule for <strong>ZZ99 9ZZ</strong>. Check the spelling and enter a valid UK postcode (for example, SY21 7AA).</p>
-    </section>
-
-    <br>
-
-    <!-- Success State -->
-    <section class="panel" id="success-state" aria-labelledby="success-heading" style="border-left: 6px solid #176b87;">
-      <h2 id="success-heading">Next collection: Thursday, 4 December</h2>
-      <p><strong>Put out:</strong> Blue Recycling Bin &amp; Food Caddy</p>
-      <p><strong>Address area:</strong> Broad Street, Welshpool (SY21 7AA)</p>
     </section>
   </main>
 </body>
