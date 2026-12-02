@@ -1,16 +1,15 @@
-# _OSP_Michael-McCullen_DSD
+# Your Build
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-FILES ADDED
-- T_Level_DSD_OS_Student_Reference_and_Writing_Framework_T1B1C2A2B 1 - 30/11/2026
-- Week 0 - infographic - 30/11/2026
-- 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Writing Conventions
-- PEP8 compliance
-  - 79 character max per line
-  - Detailed comments
-  - Variable names:
-      - All capitals (e.g. NAME) are constants
-      - All lowercase or Mix of lowercase and uppercase (e.g. name, or, nameInput, or name_input) are variables
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+This is your persistent independent project. Keep developing this same repository across the programme.
+
+## Week 01
+1. Define one real problem and main user.
+2. Identify three things the solution needs to do.
+3. Design one connected journey.
+4. Include normal, empty, error and success states where relevant.
+5. Build one HTML/CSS screen.
+6. Test keyboard and mobile-width use.
+7. Record one improvement or justify retaining your design.
+8. Prepare to explain your decisions on Monday.
+
+Use invented data. Do not commit credentials or real personal/health data.

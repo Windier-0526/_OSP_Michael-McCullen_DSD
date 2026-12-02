@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BinDay - Check your next collection</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <strong>BinDay</strong>
+  </header>
+
+  <main id="main-content">
+    <h1>Check your next bin collection</h1>
+    <p>Enter your postcode to see which bin goes out next and when it will be collected.</p>
+
+    <!-- Normal / Input State -->
+    <section class="panel" aria-labelledby="lookup-heading">
+      <h2 id="lookup-heading">Find your schedule</h2>
+      <form action="#success-state">
+        <label for="postcode"><strong>Postcode</strong></label><br>
+        <input id="postcode" name="postcode" type="text" placeholder="e.g. SY21 7AA" autocomplete="postal-code" style="padding: 0.75rem; margin: 0.5rem 0 1rem; width: 100%; max-width: 16rem; font: inherit; border: 1px solid #1f2933; border-radius: 0.3rem;"><br>
+        <button type="submit">Check bin day</button>
+      </form>
+    </section>
+
+    <br>
+
+    <!-- Empty State -->
+    <section class="panel" aria-labelledby="empty-heading">
+      <h2 id="empty-heading">No postcode entered yet</h2>
+      <p>Your upcoming collection schedule will appear here once you search for a postcode above.</p>
+    </section>
+
+    <br>
+
+    <!-- Error State -->
+    <section class="panel" role="alert" aria-labelledby="error-heading" style="border-left: 6px solid #b00020;">
+      <h2 id="error-heading">Error: Postcode not recognised</h2>
+      <p>We could not find a schedule for <strong>ZZ99 9ZZ</strong>. Check the spelling and enter a valid UK postcode (for example, SY21 7AA).</p>
+    </section>
+
+    <br>
+
+    <!-- Success State -->
+    <section class="panel" id="success-state" aria-labelledby="success-heading" style="border-left: 6px solid #176b87;">
+      <h2 id="success-heading">Next collection: Thursday, 4 December</h2>
+      <p><strong>Put out:</strong> Blue Recycling Bin &amp; Food Caddy</p>
+      <p><strong>Address area:</strong> Broad Street, Welshpool (SY21 7AA)</p>
+    </section>
+  </main>
+</body>
+</html>
